@@ -1,328 +1,252 @@
-\# SMS Spam Detection
+# SMS Spam Detection
 
+**An end-to-end machine learning application for detecting SMS spam using Natural Language Processing (NLP), TF-IDF, and Logistic Regression.**
 
+<p align="center">
+  <a href="https://smith-spam-detection.streamlit.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Demo"/>
+  </a>
+  <a href="https://github.com/Gedion48/sms-spam-detection">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  </a>
+</p>
 
-A machine learning application that classifies SMS messages as \*\*Spam\*\* or \*\*Ham (Legitimate)\*\* using Natural Language Processing (NLP), TF-IDF feature extraction, and Logistic Regression.
+---
 
+## Overview
 
+SMS spam is commonly used for unwanted advertising, fraudulent offers, and phishing attempts.
 
-\*\*\[Live Demo](https://smith-spam-detection.streamlit.app/)\*\* · \*\*\[GitHub Repository](https://github.com/Gedion48/sms-spam-detection)\*\*
+This project implements a machine learning solution that analyzes SMS text and classifies messages into two categories:
 
+- **Ham:** Legitimate messages.
+- **Spam:** Unwanted or potentially fraudulent messages.
 
+The application uses TF-IDF to transform text into numerical features and Logistic Regression to classify messages. Users can enter a message through an interactive Streamlit interface and receive a prediction with its associated model probability.
 
-\---
+## Live Demo
 
+**[Try the SMS Spam Detection Application](https://smith-spam-detection.streamlit.app/)**
 
+Enter an SMS message and get an instant classification.
 
-\## Overview
+---
 
+## Model Performance
 
+The model was evaluated on a held-out test dataset containing 1,034 messages.
 
-SMS spam messages are commonly used for unwanted advertising, fraudulent offers, and phishing attempts. This project uses machine learning to identify potentially unwanted messages automatically.
-
-
-
-The application takes an SMS message as input, processes its text, and predicts whether it is spam or legitimate. It also displays the model's prediction confidence.
-
-
-
-\## Live Application
-
-
-
-Try the application here:
-
-
-
-\*\*\[Open SMS Spam Detection](https://smith-spam-detection.streamlit.app/)\*\*
-
-
-
-Enter a message and see the model's prediction instantly.
-
-
-
-\## Model Performance
-
-
-
-The model was trained and evaluated using the UCI SMS Spam Collection dataset.
-
-
-
-| Metric | Result |
-
+| Evaluation Metric | Result |
 |---|---:|
-
 | Accuracy | 96% |
-
 | Spam Precision | 96% |
-
 | Spam Recall | 75% |
-
 | Spam F1-Score | 84% |
 
-
-
-\### Confusion Matrix
-
-
+### Confusion Matrix
 
 | Actual / Predicted | Ham | Spam |
-
 |---|---:|---:|
-
 | Ham | 899 | 4 |
-
 | Spam | 33 | 98 |
 
+### Understanding the Results
 
+- **899 True Negatives:** Legitimate messages correctly classified as ham.
+- **98 True Positives:** Spam messages correctly identified.
+- **4 False Positives:** Legitimate messages incorrectly classified as spam.
+- **33 False Negatives:** Spam messages incorrectly classified as legitimate.
 
-\*\*Key observations:\*\*
+The model achieves 96% accuracy and demonstrates strong spam precision. However, its 75% spam recall indicates that some spam messages are still missed.
 
-\- Correctly classified 899 legitimate messages.
+Improving spam recall while maintaining good precision is an important direction for future development.
 
-\- Correctly identified 98 spam messages.
+---
 
-\- Only 4 legitimate messages were incorrectly classified as spam.
+## Machine Learning Pipeline
 
-\- Missed 33 actual spam messages.
-
-
-
-The model performs well overall, but improving spam recall is an important area for future development.
-
-
-
-\## Technologies Used
-
-
-
-\- \*\*Python\*\* — Core programming language.
-
-\- \*\*Pandas \& NumPy\*\* — Data manipulation and numerical operations.
-
-\- \*\*Scikit-learn\*\* — Machine learning and model evaluation.
-
-\- \*\*TF-IDF\*\* — Text feature extraction.
-
-\- \*\*Logistic Regression\*\* — Classification algorithm.
-
-\- \*\*Joblib\*\* — Model serialization.
-
-\- \*\*Streamlit\*\* — Interactive web application.
-
-
-
-\## Machine Learning Workflow
-
-
-
-The project follows a complete machine learning workflow:
-
-
-
-1\. \*\*Data Collection:\*\* Loaded the SMS Spam Collection dataset.
-
-2\. \*\*Data Exploration:\*\* Analyzed class distribution, missing values, and duplicate records.
-
-3\. \*\*Data Cleaning:\*\* Removed 403 duplicate records, leaving 5,169 unique messages.
-
-4\. \*\*Data Splitting:\*\* Divided the dataset into 80% training data and 20% testing data, using stratified sampling.
-
-5\. \*\*Feature Extraction:\*\* Converted SMS text into numerical TF-IDF features.
-
-6\. \*\*Model Training:\*\* Trained a Logistic Regression classifier.
-
-7\. \*\*Model Evaluation:\*\* Evaluated performance using accuracy, precision, recall, F1-score, and a confusion matrix.
-
-8\. \*\*Model Saving:\*\* Saved the trained pipeline using Joblib.
-
-9\. \*\*Deployment:\*\* Built and deployed an interactive Streamlit application.
-
-
-
-\## Project Structure
-
-
+The application uses a Scikit-learn Pipeline that combines text feature extraction and classification.
 
 ```text
+             SMS Message
+                  |
+                  v
+          TF-IDF Vectorizer
+                  |
+                  v
+       Numerical Text Features
+                  |
+                  v
+        Logistic Regression
+                  |
+                  v
+          Classification
+                  |
+           +------+------+
+           |             |
+           v             v
+          Ham           Spam
+```
 
+### Key Concepts
+
+**1. TF-IDF (Term Frequency-Inverse Document Frequency)**
+
+Converts text messages into numerical feature vectors. It gives greater importance to words that are informative within a message and less importance to words that appear frequently across the dataset.
+
+**2. Logistic Regression**
+
+A supervised classification algorithm that learns patterns from labeled SMS messages and predicts whether a new message belongs to the ham or spam class.
+
+**3. Scikit-learn Pipeline**
+
+Combines TF-IDF vectorization and Logistic Regression into a single workflow, ensuring that the text preprocessing and classification steps remain consistent during training and prediction.
+
+---
+
+## Dataset
+
+This project uses the **SMS Spam Collection Dataset** from the UCI Machine Learning Repository.
+
+- Original dataset: 5,572 messages.
+- Duplicate records removed: 403.
+- Final dataset: 5,169 unique messages.
+- Ham messages: 4,516.
+- Spam messages: 653.
+
+The original dataset contains labeled SMS messages categorized as ham or spam.
+
+**Dataset source:** [UCI Machine Learning Repository – SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+
+### Data Preparation
+
+- Checked for missing values.
+- Identified and removed duplicate records.
+- Checked for messages associated with conflicting labels.
+- Separated message text (`X`) and target labels (`y`).
+- Used an 80/20 stratified train-test split.
+- Preserved the original class distribution.
+
+The dataset is imbalanced, with legitimate messages representing the majority class. This was considered when selecting evaluation metrics.
+
+---
+
+## Technologies
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data manipulation and exploration |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Scikit-learn | Machine learning and evaluation |
+| TF-IDF | Text feature extraction |
+| Logistic Regression | Classification |
+| Joblib | Model serialization |
+| Streamlit | Interactive web application |
+| Jupyter Notebook | Data exploration and experimentation |
+
+---
+
+## Project Structure
+
+```text
 sms-spam-detection/
-
 │
-
 ├── data/
-
 │   └── SMSSpamCollection
-
 │
-
 ├── notebooks/
-
-│   └── 01\_data\_exploration.ipynb
-
+│   └── 01_data_exploration.ipynb
 │
-
 ├── models/
-
-│   └── spam\_detector.pkl
-
+│   └── spam_detector.pkl
 │
-
 ├── app.py
-
 ├── requirements.txt
-
 ├── .gitignore
-
 └── README.md
-
 ```
 
+---
 
+## Run Locally
 
-\## Run Locally
+### Prerequisites
 
+- Python installed.
+- Git installed.
 
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```cmd
-
 git clone https://github.com/Gedion48/sms-spam-detection.git
-
 ```
 
-
-
-\### 2. Navigate into the project
-
-
+### 2. Navigate into the project
 
 ```cmd
-
 cd sms-spam-detection
-
 ```
 
-
-
-\### 3. Create a virtual environment
-
-
+### 3. Create a virtual environment
 
 ```cmd
-
 python -m venv venv
-
 ```
 
-
-
-\### 4. Activate the environment
-
-
+### 4. Activate the environment
 
 ```cmd
-
-venv\\Scripts\\activate
-
+venv\Scripts\activate
 ```
 
-
-
-\### 5. Install dependencies
-
-
+### 5. Install dependencies
 
 ```cmd
-
-pip install -r requirements.txt
-
+python -m pip install -r requirements.txt
 ```
 
-
-
-\### 6. Run the application
-
-
+### 6. Run the application
 
 ```cmd
-
 streamlit run app.py
-
 ```
 
+The application will be available in your browser.
 
+---
 
-The application will open in your browser.
+## Limitations and Future Improvements
 
+The current model provides a strong starting point, but several improvements are possible:
 
+- Improve spam recall and reduce false negatives.
+- Experiment with alternative classification algorithms.
+- Perform hyperparameter tuning.
+- Explore more advanced text preprocessing techniques.
+- Evaluate the model on newer and more diverse SMS datasets.
+- Investigate probability calibration.
+- Add automated model testing and monitoring.
+- Explore deployment improvements and model versioning.
 
-\## Dataset
+---
 
+## Disclaimer
 
+This project is an educational machine learning application. Its predictions are not guaranteed to be correct.
 
-This project uses the \*\*SMS Spam Collection Dataset\*\*, containing SMS messages labeled as either spam or ham.
+A message classified as legitimate may still be fraudulent or harmful. Always exercise caution when interacting with suspicious messages.
 
+---
 
+## Author
 
-\- Original dataset: \[UCI Machine Learning Repository — SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+**Gedion Fetene**
 
-\- Original records: 5,572
+Computer Science Graduate | Software Engineer | Machine Learning & AI Enthusiast
 
-\- Records after duplicate removal: 5,169
+- GitHub: [@Gedion48](https://github.com/Gedion48)
+- Live Project: [SMS Spam Detection](https://smith-spam-detection.streamlit.app/)
 
-\- Legitimate messages (Ham): 4,516
-
-\- Spam messages: 653
-
-
-
-\## Limitations \& Future Improvements
-
-
-
-Although the model achieves 96% accuracy, there is room for improvement.
-
-
-
-Potential improvements include:
-
-
-
-\- Improve spam recall to reduce missed spam messages.
-
-\- Experiment with alternative classification algorithms.
-
-\- Perform hyperparameter tuning.
-
-\- Explore additional text preprocessing techniques.
-
-\- Evaluate the model on newer and more diverse SMS datasets.
-
-\- Investigate probability calibration for more reliable confidence estimates.
-
-
-
-\## Disclaimer
-
-
-
-This application is an educational machine learning project. Predictions are not guaranteed to be correct. A message classified as legitimate may still be fraudulent or harmful. Always exercise caution when interacting with suspicious messages.
-
-
-
-\---
-
-
-
-\*\*Built by \[Gedion Fetene](https://github.com/Gedion48)\*\*
-
-
-
-\*Exploring Machine Learning and building practical AI applications.\*
-
+*Building practical software and exploring machine learning through hands-on projects.*
